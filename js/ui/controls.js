@@ -9,8 +9,9 @@ var BIND={fwd:["KeyW","ArrowUp"],back:["KeyS","ArrowDown"],left:["KeyA","ArrowLe
 HOLD={fwd:"g",back:"b",left:"l",right:"r",brake:"h"},CODE={};
 function bindBuild(){CODE={};for(var a in BIND)BIND[a].forEach(function(c){CODE[c]=a})}bindBuild();
 var ACT={
-  sprint:function(){IN.sprint=!IN.sprint;hint(IN.sprint?"দৌড়: চালু (আবার Shift চাপলে বন্ধ)":"দৌড়: বন্ধ")},
-  crouch:function(){IN.crouch=!IN.crouch;hint("বসা-ওঠা আসছে ধাপ ২-এ")},
+  sprint:function(){IN.sprint=!IN.sprint;if(IN.sprint)IN.crouch=false;hint(IN.sprint?"দৌড়: চালু (আবার Shift চাপলে বন্ধ)":"দৌড়: বন্ধ")},
+  crouch:function(){if(mode!="foot"){hint("বসা শুধু হেঁটে চলার সময়");return}if(foot.y>.05)return;IN.crouch=!IN.crouch;if(IN.crouch)IN.sprint=false;hint(IN.crouch?"বসা: চালু":"দাঁড়ানো")},
+  brake:function(){if(mode=="foot")footJump()},
   interact:function(){hint(mode=="foot"&&Math.hypot(foot.x-car.x,foot.z-car.z)<5?"গাড়িতে উঠতে F চাপুন":"কাছে ইন্টারঅ্যাক্ট করার মতো কিছু নেই")},
   vehicle:function(){toggle()},reset:function(){reset()},nextcar:function(){nextPlayerCar()},
   paint:function(){pcI=(pcI+1)%PCOL.length;setPaint(PCOL[pcI])},time:function(){tod=(tod+2)%24},rain:function(){rainOn=!rainOn},look:function(){lookToggle()},
@@ -24,7 +25,7 @@ addEventListener("keydown",function(e){
   var a=CODE[e.code];if(!a||typing())return;
   if((e.ctrlKey||e.metaKey||e.altKey)&&e.code.indexOf("Control")!==0)return; // Ctrl+Shift+R ইত্যাদি ব্রাউজারের শর্টকাট আটকাবে না
   e.preventDefault();
-  if(HOLD[a])K[HOLD[a]]=1;else if(!e.repeat&&ACT[a])ACT[a]()});
+  if(HOLD[a])K[HOLD[a]]=1;if(!e.repeat&&ACT[a])ACT[a]()});
 addEventListener("keyup",function(e){var a=CODE[e.code];if(a&&HOLD[a])K[HOLD[a]]=0});
 addEventListener("blur",function(){for(var k in K)K[k]=0});
 // মাউস লক (Pointer Lock)
