@@ -16,7 +16,7 @@ var SKY_FRAG=[
 // আকাশের মূল ঢাল ও দিগন্তের কুয়াশা
 "  vec3 c=mix(hor,top,pow(y,.5));",
 "  c=mix(c,hor*1.06+.02,exp(-y*10.)*.3);",
-"  if(v.y<0.)c=mix(hor,hor*.55,smoothstep(0.,-.35,v.y));",
+"  if(v.y<0.)c=mix(hor,hor*.55,1.-smoothstep(-.35,0.,v.y));",
 "  float s=max(dot(v,sd),0.);",
 // সূর্যাস্ত/সূর্যোদয়: সূর্যের দিকের দিগন্তে উষ্ণ রঙের পটি
 "  vec2 vh=normalize(v.xz+vec2(1e-4)),sh=normalize(sd.xz+vec2(1e-4));",

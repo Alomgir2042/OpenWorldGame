@@ -4,7 +4,7 @@
 // সব টেক্সচার কোড থেকেই বানানো হয় (কোনো ছবি ডাউনলোড লাগে না)। মাপ ছোট রাখা: মোবাইলে ৫১২, ডেস্কটপে ১০২৪।
 // টেক্সচারের মান বদলাতে setTextureQuality({facade,detail,pave,flake,anis}) ডাকুন (Graphics Settings এটাই করে)।
 // বন্ধ করতে MAT_ON=false করুন (আগের টেক্সচারে ফিরে যাবে)।
-var MAT_ON=true,MATQ={facade:(typeof BIG!=="undefined"&&BIG)?1024:512,detail:512,pave:256,flake:256,anis:8}; // শুরুর মান; আসল মান Graphics Settings (graphics.js) setTextureQuality()-তে পাঠায়
+var MAT_ON=!SAFE.mat,MATQ={facade:(typeof BIG!=="undefined"&&BIG)?1024:512,detail:512,pave:256,flake:256,anis:8}; // শুরুর মান; আসল মান Graphics Settings (graphics.js) setTextureQuality()-তে পাঠায়
 function mkRnd(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function cl255(v){return Math.max(0,Math.min(255,Math.round(v*255)))}
 // পুনরাবৃত্তি-নিরাপদ (tileable) নয়েজ: ধার ছাড়িয়ে মিলে যায়, তাই টাইল জোড়ায় দাগ পড়ে না

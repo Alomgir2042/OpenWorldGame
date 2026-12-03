@@ -7,7 +7,7 @@ for(var ti=0;ti<46;ti++)spawnT();
 var last=performance.now(),t0=last;
 function loop(t){var dt=Math.min((t-last)/1000,.05);last=t;step(dt);
   if(t-t0>9000)document.getElementById("hl").style.opacity=0;
-  renderFrame(dt);requestAnimationFrame(loop)}
+  renderFrame(dt);selfCheck();requestAnimationFrame(loop)}
 reflectInit();
 loadAllModels();
 requestAnimationFrame(loop);
