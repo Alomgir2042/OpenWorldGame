@@ -26,7 +26,7 @@ addEventListener("keydown",function(e){
   if((e.ctrlKey||e.metaKey||e.altKey)&&e.code.indexOf("Control")!==0)return; // Ctrl+Shift+R ইত্যাদি ব্রাউজারের শর্টকাট আটকাবে না
   e.preventDefault();
   if(HOLD[a])K[HOLD[a]]=1;if(!e.repeat&&ACT[a])ACT[a]()});
-addEventListener("keyup",function(e){var a=CODE[e.code];if(a&&HOLD[a])K[HOLD[a]]=0});
+addEventListener("keyup",function(e){var a=CODE[e.code];if(a&&HOLD[a])K[HOLD[a]]=0;if(a&&!typing())e.preventDefault()});
 addEventListener("blur",function(){for(var k in K)K[k]=0});
 // মাউস লক (Pointer Lock)
 function lkPaint(){var b=document.getElementById("lk");if(!b)return;b.classList.toggle("on",LK.on);b.textContent=LK.on?"🖱 মাউস লক চালু (ESC: মুক্ত)":"🖱 ক্যামেরা লক (L)"}
@@ -37,7 +37,7 @@ addEventListener("mousemove",function(e){if(!LK.on)return;
   var dx=Math.max(-150,Math.min(150,e.movementX||0)),dy=Math.max(-150,Math.min(150,e.movementY||0)),s=CFG.sens,iy=CFG.invY?-1:1;
   if(mode=="car"){LK.cy=Math.max(-3.14,Math.min(3.14,LK.cy-dx*s));LK.cp=Math.max(-.5,Math.min(.5,LK.cp-dy*s*iy));LK.last=performance.now()}
   else{LK.yaw-=dx*s;LK.pitch=Math.max(-.85,Math.min(.7,LK.pitch-dy*s*iy))}});
-(function(){var b=document.getElementById("lk");if(b)b.addEventListener("click",lookToggle);lkPaint()})();
+(function(){var b=document.getElementById("lk");if(b)b.addEventListener("click",function(){lookToggle();b.blur()});lkPaint()})();
 // ফোনের বাটন (ধাপ ৪-এ নতুন করে সাজানো হবে)
 document.querySelectorAll(".pad button,.eb").forEach(function(b){var k=b.dataset.k;
   b.addEventListener("pointerdown",function(e){e.preventDefault();K[k]=1;if(k=="e")toggle();b.classList.add("on")});

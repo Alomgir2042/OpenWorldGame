@@ -2,7 +2,7 @@
 function angd(a){return Math.atan2(Math.sin(a),Math.cos(a))}
 // ক্যামেরা থেকে চরিত্র পর্যন্ত পথে দালান/মাটি পড়লে কতটুকু পর্যন্ত খালি তা বের করে (0..1)
 function camClip(tx,ty,tz,cx,cy,cz){for(var i=1;i<=14;i++){var f=i/14,x=tx+(cx-tx)*f,y=ty+(cy-ty)*f,z=tz+(cz-tz)*f;if(y<.35||(y<9&&solid(x,z)))return (i-1)/14}return 1}
-function view(dt){var cr=mode=="car",X=cr?car.x:foot.x,Z=cr?car.z:foot.z,Aa=cr?car.a:foot.a,ab=cr?Math.abs(car.vf):Math.abs(foot.v),px,py,pz,lx,ly,lz,fo=cr?0:foot.y-.55*foot.cr,ty=1.5+fo;
+function view(dt){var cr=mode=="car",X=cr?car.x:foot.x,Z=cr?car.z:foot.z,Aa=cr?car.a:foot.a,ab=cr?Math.abs(car.vf):Math.abs(foot.v),px,py,pz,lx,ly,lz,fo=cr?0:foot.y*.4-.55*foot.cr,ty=1.5+fo;
   if(cr){camA+=angd(Aa-camA)*Math.min(1,4*dt);
     if(!LK.on||performance.now()-LK.last>900){var fd=Math.exp(-3*dt);LK.cy*=fd;LK.cp*=fd;if(Math.abs(LK.cy)<.002)LK.cy=0;if(Math.abs(LK.cp)<.002)LK.cp=0}
     var ag=camA+LK.cy,dist=8.5+ab*.06;px=X-Math.sin(ag)*dist;pz=Z-Math.cos(ag)*dist;py=3.3+ab*.012-LK.cp*6;lx=X+Math.sin(ag)*6;ly=1.5+LK.cp*5;lz=Z+Math.cos(ag)*6}
