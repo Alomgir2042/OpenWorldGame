@@ -26,7 +26,7 @@ function footStep(dt){
   if(!bl(nx,nz)){foot.x=nx;foot.z=nz}else if(!bl(nx,foot.z))foot.x=nx;else if(!bl(foot.x,nz))foot.z=nz;
   foot.t+=Math.abs(foot.v)*dt*2.2;var sw=Math.sin(foot.t)*Math.min(1,Math.abs(foot.v)/2)*.7;
   legs[0].rotation.x=sw;legs[1].rotation.x=-sw;arms[0].rotation.x=-sw;arms[1].rotation.x=sw;knees[0].rotation.x=Math.max(0,sw)*1.2;knees[1].rotation.x=Math.max(0,-sw)*1.2;elbows[0].rotation.x=elbows[1].rotation.x=-.25-Math.abs(sw)*.5;
-  man.position.set(foot.x,Math.abs(Math.sin(foot.t))*.04*Math.min(1,Math.abs(foot.v)/2),foot.z);man.rotation.y=foot.a;
+  man.position.set(foot.x,Math.abs(Math.sin(foot.t))*.04*Math.min(1,Math.abs(foot.v)/2),foot.z);man.rotation.y=foot.a;if(typeof humanAnim==="function")humanAnim();
   if(Math.hypot(foot.x-car.x,foot.z-car.z)<5)hint("E চাপুন (ফোনে 🚪): গাড়িতে উঠুন")}
 function toggle(){
   if(mode=="car"){if(Math.hypot(car.vx,car.vz)>7){hint("আগে গাড়ি ধীর করুন");return}
