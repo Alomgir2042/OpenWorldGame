@@ -2,7 +2,7 @@
 // ক্রম: দৃশ্য → [SSAO] → [Bloom] → রং-সমন্বয় (+গতির ঝাপসা, sRGB রূপান্তর) → [FXAA]
 // প্রতিটি প্রভাব Graphics Settings থেকে চালু/বন্ধ হয়। CDN-এর স্ক্রিপ্ট লোড না হলে বা কিছু ভেঙে গেলে নিজে বন্ধ হয়ে সরাসরি রেন্ডারে ফিরে যায় (গেম থামে না)।
 // দ্রষ্টব্য: Screen Space Reflections (SSRPass) r128-এ পরীক্ষামূলক ও ভারী, তাই ইচ্ছে করেই যোগ করা হয়নি; রাস্তা/কাচের প্রতিফলন reflections.js-এর আকাশ-ম্যাপ থেকে আসে।
-var FX={on:false,fail:!!SAFE.fx,cfg:{grade:false,bloom:false,ssao:false,aa:"none",mblur:false},composer:null,P:{},msaa:0,aaMode:"none",fps:0,_n:0,_t:0};
+var FX={on:false,fail:false,cfg:{grade:false,bloom:false,ssao:false,aa:"none",mblur:false},composer:null,P:{},msaa:0,aaMode:"none",fps:0,_n:0,_t:0};
 function fxCaps(){var T=THREE;return {
   fx:!!(T.EffectComposer&&T.RenderPass&&T.ShaderPass&&T.CopyShader),
   bloom:!!(T.UnrealBloomPass&&T.LuminosityHighPassShader),

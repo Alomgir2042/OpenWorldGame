@@ -18,7 +18,7 @@ function envStep(dt){clk+=dt;tod=(tod+dt/10)%24;rainK+=((rainOn?1:0)-rainK)*Math
   var tk=Math.floor(clk*2);
   if(tk!=lastTk){lastTk=tk;LH.forEach(function(h,i){LHM.setColorAt(i,CC.setHex(SIGC[sig(h[0],h[1],h[2])]))});LHM.instanceColor.needsUpdate=true;
     var hh=Math.floor(tod),mm=Math.floor((tod%1)*60);
-    document.getElementById("hp").textContent="ধাপ ১৫ · 🕒 "+bn(("0"+hh).slice(-2))+":"+bn(("0"+mm).slice(-2))+(rainOn?" · ☔":"")}
+    document.getElementById("hp").textContent="ধাপ ১৬ · 🕒 "+bn(("0"+hh).slice(-2))+":"+bn(("0"+mm).slice(-2))+(rainOn?" · ☔":"")}
   rain.visible=rainK>.02;
   if(rain.visible){rain.material.opacity=rainK*.45;var cp=cam.position;
     for(var i=0;i<RC;i++){ry[i]-=24*dt;if(ry[i]<0){ry[i]+=28;rx[i]=Math.random()*50-25;rz[i]=Math.random()*50-25}

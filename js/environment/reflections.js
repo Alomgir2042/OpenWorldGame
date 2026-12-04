@@ -2,7 +2,7 @@
 // আকাশের shader থেকে একটা প্রতিফলন-ম্যাপ বানায় এবং সময়/আবহাওয়া বদলালে নিজে হালনাগাদ করে।
 // গাড়ির রং-কাচ-ক্রোম, শহরের গাড়ি, .glb মডেল, দালানের গায়ে আভা ও বৃষ্টিতে ভেজা রাস্তার চকচকে ভাব দেয়।
 // বন্ধ করতে চাইলে নিচের REFL_ON=false করুন (আগের মতো স্থির প্রতিফলনে ফিরে যাবে)।
-var REFL_ON=!SAFE.refl,REFL_GAP=(typeof BIG!=="undefined"&&BIG)?2.5:4,reflPMREM,reflScene,reflGround,reflTarget=null,reflTimer=0,reflFail=false;
+var REFL_ON=true,REFL_GAP=(typeof BIG!=="undefined"&&BIG)?2.5:4,reflPMREM,reflScene,reflGround,reflTarget=null,reflTimer=0,reflFail=false;
 function reflectInit(){
   if(!REFL_ON)return;
   try{

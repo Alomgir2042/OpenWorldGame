@@ -3,20 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ঢাকা ড্রাইভ 3D - ধাপ ১৫</title>
+<title>ঢাকা ড্রাইভ 3D - ধাপ ১৬</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
 <div class="hud" id="sp"><span id="kmh">০</span><small>কিমি/ঘ</small></div>
 <canvas id="mm" width="220" height="220"></canvas>
-<div class="hud" id="hp">ধাপ ১৫: গ্রাফিক্স সেটিংস</div>
-<div class="hud" id="hl">W A S D: চলা · L: মাউস লক (ক্যামেরা ঘোরানো) · Space: লাফ · Shift: দৌড় (চালু/বন্ধ) · Ctrl বা C: বসা (চালু/বন্ধ) · F: গাড়িতে ওঠা-নামা · E: ইন্টারঅ্যাক্ট · B: গাড়ির রং · V: গাড়ি বদল · T: সময় · P: বৃষ্টি · R: শুরুতে ফেরা · G: গ্রাফিক্স · [ ]: মাউস সংবেদনশীলতা · Y: ওপর-নিচ উল্টো · - =: ক্যামেরার দূরত্ব</div>
+<div class="hud" id="hp">ধাপ ১৬: বাস্তব গাড়ি ও মানুষ</div>
+<div class="hud" id="hl">গ্যাস: ↑ বা W · ব্রেক: ↓ বা S · ঘোরান: ← → · হ্যান্ডব্রেক: স্পেস · E: নামা/ওঠা · Shift: দৌড় · C: গাড়ির রং · V: গাড়ি বদল · T: সময় বদল · P: বৃষ্টি · R: শুরুতে ফেরা · G: গ্রাফিক্স</div>
 <div id="tb"><button onclick="tod=(tod+2)%24">🌙</button><button onclick="rainOn=!rainOn">☔</button></div>
-<div id="cr" style="position:fixed;left:0;right:0;bottom:4px;text-align:center;font-size:11px;opacity:.55;pointer-events:none;color:#fff;text-shadow:0 1px 2px #000">মডেল: গাড়ি — Daniel Zhabotinsky · মানুষ — Saitam (CC BY 4.0) · বিস্তারিত CREDITS.md</div>
-<div class="hud" id="stt"></div>
-<button id="lk" type="button">🖱 ক্যামেরা লক (L)</button>
 <div class="pad">
   <div><button data-k="l">◀</button><button data-k="r">▶</button></div>
   <div><button data-k="h">🅿</button><button data-k="b">🛑</button><button data-k="g">⛽</button></div>
@@ -24,6 +20,7 @@
 <button class="eb" data-k="e">🚪</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <!-- Post-processing (three r128 examples): লোড না হলে গেম ইফেক্ট ছাড়াই চলে -->
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
@@ -37,7 +34,6 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/SSAOPass.js"></script>
 <script src="js/core/config.js"></script>
-<script src="js/core/safe.js"></script>
 <script src="js/core/engine.js"></script>
 <script src="js/core/geometry-tools.js"></script>
 <script src="js/world/ground.js"></script>
@@ -63,9 +59,6 @@
 <script src="js/environment/reflections.js"></script>
 <script src="js/core/postfx.js"></script>
 <script src="js/ui/graphics.js"></script>
-<script src="js/ui/menu.js"></script>
-<script src="js/people/player-model.js"></script>
-<script src="js/core/selfcheck.js"></script>
 <script src="js/main.js"></script>
 
 </body>
