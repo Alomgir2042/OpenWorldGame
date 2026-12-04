@@ -28,13 +28,13 @@ function footStep(dt){
   if(foot.ls>0)foot.ls-=dt;
   var sprint=IN.sprint&&!IN.crouch,base=IN.crouch?1.4:(sprint?6.5:2.6)*1,slow=foot.ls>0?.5:1,ak=Math.min(1,(gr?10:2.2)*dt);
   if(LK.on){ // মাউস লক মোড: ক্যামেরার দিক ধরে চলা, শরীর চলার দিকে ঘোরে
-    var ix=(K.r?1:0)-(K.l?1:0),iz=(K.g?1:0)-(K.b?1:0),len=Math.hypot(ix,iz),yw=LK.yaw,tvx=0,tvz=0;
+    var ix=(K.r?1:0)-(K.l?1:0),iz=((K.g||IN.auto)?1:0)-(K.b?1:0),len=Math.hypot(ix,iz),yw=LK.yaw,tvx=0,tvz=0;
     if(len>0){var sp=base*slow*(iz<0?.65:1);tvx=(Math.sin(yw)*iz-Math.cos(yw)*ix)/len*sp;tvz=(Math.cos(yw)*iz+Math.sin(yw)*ix)/len*sp}
     foot.vx+=(tvx-foot.vx)*ak;foot.vz+=(tvz-foot.vz)*ak;foot.v=Math.hypot(foot.vx,foot.vz);
     if(foot.v>.4&&gr){var ta=Math.atan2(foot.vx,foot.vz);foot.a+=Math.atan2(Math.sin(ta-foot.a),Math.cos(ta-foot.a))*Math.min(1,12*dt)}
   }else{ // সাধারণ মোড: A D দিয়ে শরীর ঘোরানো
     foot.a+=((K.l?1:0)-(K.r?1:0))*2.4*dt;
-    var spd=(K.g?1:0)-(K.b?.5:0),tv=spd*base*slow;foot.v+=(tv-foot.v)*ak;
+    var spd=((K.g||IN.auto)?1:0)-(K.b?.5:0),tv=spd*base*slow;foot.v+=(tv-foot.v)*ak;
     foot.vx=Math.sin(foot.a)*foot.v;foot.vz=Math.cos(foot.a)*foot.v}
   // জায়গায় দাঁড়িয়ে ঘোরা
   foot.turn=false;
